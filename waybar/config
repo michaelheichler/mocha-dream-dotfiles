@@ -1,0 +1,105 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 38,
+    "margin-top": 6,
+    "margin-left": 10,
+    "margin-right": 10,
+    "spacing": 0,
+    "gtk-layer-shell": true,
+    "passthrough": false,
+
+    "modules-left": ["sway/workspaces", "sway/mode", "sway/window"],
+    "modules-center": ["clock"],
+    "modules-right": ["tray", "idle_inhibitor", "pulseaudio", "network", "disk", "cpu", "temperature", "memory"],
+
+    "sway/workspaces": {
+        "disable-scroll": false,
+        "all-outputs": true,
+        "format": "{icon}",
+        "format-icons": {
+            "1": "󰲠",
+            "2": "󰲢",
+            "3": "󰲤",
+            "4": "󰲦",
+            "5": "󰲨",
+            "focused": "󰮯",
+            "urgent": "󰗖",
+            "default": "󰊠"
+        }
+    },
+
+    "sway/mode": {
+        "format": "  {}"
+    },
+
+    "sway/window": {
+        "max-length": 40,
+        "format": "{}",
+        "tooltip": false
+    },
+
+    "clock": {
+        "format": "󰥔  {:%H:%M}",
+        "format-alt": "󰃶  {:%A, %B %d, %Y}",
+        "tooltip-format": "<tt>{calendar}</tt>"
+    },
+
+    "cpu": {
+        "format": "󰻠  {usage}%",
+        "interval": 3,
+        "tooltip-format": "{avg_frequency} GHz"
+    },
+
+    "temperature": {
+        "format": "{icon}  {temperatureC}°C",
+        "format-icons": ["", "", "", "", ""],
+        "critical-threshold": 80,
+        "interval": 5
+    },
+
+    "memory": {
+        "format": "󰍛  {percentage}%",
+        "tooltip-format": "{used:0.1f}G / {total:0.1f}G",
+        "interval": 5
+    },
+
+    "disk": {
+        "format": "󰋊  {percentage_used}%",
+        "path": "/",
+        "interval": 30,
+        "tooltip-format": "{used} / {total}"
+    },
+
+    "network": {
+        "format-wifi": "󰤨  {signalStrength}%",
+        "format-ethernet": "󰈀  {ifname}",
+        "format-disconnected": "󰤭  Off",
+        "tooltip-format": "{ifname}: {ipaddr}\n↑ {bandwidthUpBits}  ↓ {bandwidthDownBits}"
+    },
+
+    "pulseaudio": {
+        "format": "{icon}  {volume}%",
+        "format-muted": "󰝟  Mute",
+        "format-icons": {
+            "default": ["󰕿", "󰖀", "󰕾"]
+        },
+        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "tooltip-format": "{desc}"
+    },
+
+    "idle_inhibitor": {
+        "format": "{icon}",
+        "format-icons": {
+            "activated": "󰅶",
+            "deactivated": "󰾪"
+        },
+        "tooltip-format-activated": "Idle inhibited",
+        "tooltip-format-deactivated": "Idle active"
+    },
+
+    "tray": {
+        "icon-size": 18,
+        "spacing": 8
+    }
+}

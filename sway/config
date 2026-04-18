@@ -1,0 +1,209 @@
+# Sway Config — Mocha Dream (Catppuccin Mocha)
+
+set $mod Mod4
+
+# NVIDIA Wayland environment
+exec systemctl --user import-environment WAYLAND_DISPLAY DISPLAY XDG_CURRENT_DESKTOP SWAYSOCK
+exec dbus-update-activation-environment WAYLAND_DISPLAY DISPLAY XDG_CURRENT_DESKTOP SWAYSOCK
+
+# Polkit agent
+exec /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
+
+# KWallet daemon
+exec kwalletd6
+
+# === OUTPUTS (matched by make/model — stable across GPU re-init) ===
+# ASUS PA279CRV (4K 60Hz) — LEFT
+output "ASUSTek COMPUTER INC PA279CRV S5LMSB007676" {
+    position 0 0
+    mode 3840x2160@60Hz
+    scale 1.5
+    render_bit_depth 10
+    bg ~/.config/sway/wallpaper-asus.jpg fill
+}
+# MSI MPG272UX OLED (QOLED 4K 240Hz) — RIGHT
+output "Microstep MPG272UX OLED 0x01010101" {
+    position 2560 0
+    mode 3840x2160@240Hz
+    scale 1.5
+    adaptive_sync on
+    render_bit_depth 10
+    hdr on
+    bg ~/.config/sway/wallpaper-qoled.png fill
+}
+# VM mode: Asus on iGPU (HDMI) — same monitor, different port
+output HDMI-A-1 {
+    mode 3840x2160@60Hz
+    scale 1.5
+    bg ~/.config/sway/wallpaper-asus.jpg fill
+}
+
+# === INPUT ===
+input type:keyboard {
+    xkb_layout "de"
+    xkb_variant "nodeadkeys"
+    repeat_delay 300
+    repeat_rate 50
+}
+
+input type:pointer {
+    accel_profile flat
+    pointer_accel 0.0
+    natural_scroll disabled
+    scroll_factor 0.75
+}
+
+# === FOCUS BEHAVIOR ===
+focus_follows_mouse yes
+mouse_warping output
+focus_on_window_activation smart
+focus_wrapping yes
+popup_during_fullscreen smart
+
+# === PRIMARY KEYBINDINGS (memorize these 5) ===
+bindsym $mod+Return exec foot
+bindsym $mod+space exec wofi --show drun
+bindsym $mod+q kill
+bindsym $mod+f fullscreen toggle
+bindsym $mod+Shift+e exec swaynag -t warning -m 'Exit Sway?' -b 'Yes' 'swaymsg exit'
+
+# === WINDOW MOVEMENT (arrow keys) ===
+bindsym $mod+Left focus left
+bindsym $mod+Right focus right
+bindsym $mod+Up focus up
+bindsym $mod+Down focus down
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Right move right
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Down move down
+
+# === WORKSPACES (1-5) ===
+bindsym $mod+1 workspace number 1
+bindsym $mod+2 workspace number 2
+bindsym $mod+3 workspace number 3
+bindsym $mod+4 workspace number 4
+bindsym $mod+5 workspace number 5
+bindsym $mod+Shift+1 move container to workspace number 1
+bindsym $mod+Shift+2 move container to workspace number 2
+bindsym $mod+Shift+3 move container to workspace number 3
+bindsym $mod+Shift+4 move container to workspace number 4
+bindsym $mod+Shift+5 move container to workspace number 5
+
+# === LAYOUT ===
+bindsym $mod+v splitv
+bindsym $mod+h splith
+bindsym $mod+s layout stacking
+bindsym $mod+w layout tabbed
+bindsym $mod+Shift+t layout toggle split
+floating_modifier $mod normal
+
+# === RESIZE MODE ===
+mode "resize" {
+    bindsym Left resize shrink width 10px
+    bindsym Right resize grow width 10px
+    bindsym Up resize shrink height 10px
+    bindsym Down resize grow height 10px
+    bindsym Escape mode "default"
+}
+bindsym $mod+r mode "resize"
+
+# Direct resize (no mode needed)
+bindsym $mod+Ctrl+Left resize shrink width 30px
+bindsym $mod+Ctrl+Right resize grow width 30px
+bindsym $mod+Ctrl+Up resize shrink height 30px
+bindsym $mod+Ctrl+Down resize grow height 30px
+
+# Toggle floating
+bindsym $mod+Shift+space floating toggle
+
+# === LOCK ===
+bindsym $mod+l exec swaylock
+
+# === SCREENSHOT ===
+bindsym Print exec grim - | wl-copy
+bindsym $mod+Print exec grim -g "$(slurp)" - | wl-copy
+
+# === NOTIFICATIONS ===
+bindsym $mod+n exec swaync-client -t -sw
+bindsym $mod+Shift+n exec swaync-client -d -sw
+
+# === CLIPBOARD HISTORY ===
+exec wl-paste --type text --watch cliphist store
+exec wl-paste --type image --watch cliphist store
+bindsym $mod+c exec cliphist list | wofi -S dmenu -p "Clipboard" | cliphist decode | wl-copy
+
+# === MEDIA KEYS ===
+bindsym --locked XF86AudioRaiseVolume exec wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+
+bindsym --locked XF86AudioLowerVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
+bindsym --locked XF86AudioMute exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+bindsym --locked XF86AudioMicMute exec wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle
+bindsym --locked XF86AudioPlay exec playerctl play-pause
+bindsym --locked XF86AudioNext exec playerctl next
+bindsym --locked XF86AudioPrev exec playerctl previous
+bindsym --locked XF86AudioStop exec playerctl stop
+
+# === FILE MANAGER ===
+exec_always xdg-mime default thunar.desktop inode/directory
+exec thunar --daemon
+bindsym $mod+e exec thunar
+
+# === DPMS TOGGLE ===
+bindsym $mod+Shift+o exec swaymsg "output * power toggle"
+
+# === SMART WINDOW RULES ===
+for_window [window_role="pop-up"] floating enable
+for_window [window_role="bubble"] floating enable
+for_window [window_role="dialog"] floating enable
+for_window [window_role="task_dialog"] floating enable
+for_window [window_type="dialog"] floating enable
+for_window [window_type="menu"] floating enable
+for_window [app_id="pavucontrol"] floating enable
+for_window [app_id="nm-connection-editor"] floating enable
+for_window [app_id="blueman-manager"] floating enable
+for_window [app_id="thunar" title="File Operation Progress"] floating enable
+for_window [app_id="firefox" title="^Library$"] floating enable
+for_window [title="(?:Open|Save) (?:File|Folder|As)"] floating enable
+
+# Inhibit idle on fullscreen (video/games)
+for_window [class=".*"] inhibit_idle fullscreen
+for_window [app_id=".*"] inhibit_idle fullscreen
+
+# === AUTOSTART ===
+exec_always autotiling
+exec swayidle -w \
+    timeout 60 'swaymsg "output * dpms off"' \
+    resume 'swaymsg "output * dpms on"' \
+    timeout 300 'swaymsg "output * power off"' \
+    resume 'swaymsg "output * power on"'
+exec swaync
+exec_always ~/.config/ironbar/launch.sh
+
+# === APPEARANCE ===
+font pango:Lexend 12
+
+gaps inner 4
+gaps outer 2
+
+default_border pixel 2
+default_floating_border pixel 2
+smart_borders on
+smart_gaps on
+
+# Catppuccin Mocha window colors
+client.focused          #cba6f7 #1e1e2e #cdd6f4 #f5e0dc #cba6f7
+client.focused_inactive #45475a #1e1e2e #cdd6f4 #45475a #45475a
+client.unfocused        #313244 #1e1e2e #a6adc8 #313244 #313244
+client.urgent           #f38ba8 #1e1e2e #cdd6f4 #f38ba8 #f38ba8
+
+# GTK theme
+exec_always gsettings set org.gnome.desktop.interface gtk-theme 'catppuccin-mocha-lavender-standard+default'
+exec_always gsettings set org.gnome.desktop.interface icon-theme 'Papirus-Dark'
+exec_always gsettings set org.gnome.desktop.interface cursor-theme 'capitaine-cursors'
+exec_always gsettings set org.gnome.desktop.interface cursor-size 24
+exec_always gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
+exec_always gsettings set org.gnome.desktop.interface font-name 'Lexend 12'
+exec_always gsettings set org.gnome.desktop.interface monospace-font-name 'AtkynsonMono Nerd Font 12'
+
+seat * xcursor_theme capitaine-cursors 24
+
+include /etc/sway/config.d/*

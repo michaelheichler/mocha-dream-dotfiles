@@ -1,0 +1,67 @@
+/* Thunar + GTK3 Catppuccin Mocha refinements */
+
+/* Thunar sidebar - darker */
+.thunar placessidebar,
+.thunar placessidebar row {
+    background-color: #181825;
+    color: #bac2de;
+}
+
+.thunar placessidebar row:selected {
+    background-color: #313244;
+    color: #cdd6f4;
+}
+
+.thunar placessidebar row:hover {
+    background-color: #313244;
+}
+
+/* Thunar toolbar - clean */
+.thunar toolbar {
+    background-color: #181825;
+    border-bottom: 1px solid #313244;
+}
+
+.thunar toolbar button {
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    color: #bac2de;
+}
+
+.thunar toolbar button:hover {
+    background-color: #313244;
+    color: #cdd6f4;
+}
+
+/* Thunar statusbar */
+.thunar statusbar {
+    background-color: #181825;
+    color: #7f849c;
+    border-top: 1px solid #313244;
+    font-size: 0.9em;
+}
+
+/* Slim scrollbars — Thunar only */
+.thunar scrollbar slider {
+    background-color: #585b70;
+    border-radius: 99px;
+    min-width: 6px;
+    min-height: 6px;
+}
+
+.thunar scrollbar slider:hover {
+    background-color: #7f849c;
+}
+
+.thunar scrollbar trough {
+    background-color: transparent;
+}
+
+/* Tooltips — Thunar only */
+.thunar tooltip, .thunar tooltip.background {
+    background-color: #313244;
+    color: #cdd6f4;
+    border: 1px solid #45475a;
+    border-radius: 8px;
+}

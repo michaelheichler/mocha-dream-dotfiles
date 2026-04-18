@@ -1,0 +1,198 @@
+/* Ironbar - Midnight Dial - Catppuccin Mocha */
+
+* {
+    font-family: "Lexend", "MonaspiceNe Nerd Font";
+    font-size: 13px;
+    border: none;
+    box-shadow: none;
+    outline: none;
+    min-height: 0;
+    min-width: 0;
+}
+
+window {
+    background-color: transparent;
+}
+
+popover, popover contents {
+    background-color: #1e1e2e;
+    border-radius: 14px;
+    border: 1px solid #313244;
+    padding: 0;
+}
+
+box, button, calendar, image, label {
+    background-color: transparent;
+}
+
+#bar {
+    background-color: #11111b;
+    border-radius: 16px;
+    border: 1px solid rgba(49, 50, 68, 0.6);
+    padding: 0 8px;
+}
+
+/* Vertical centering for all modules */
+#start, #center, #end {
+    padding: 0;
+}
+
+#start > * {
+    margin-right: 2px;
+}
+
+#center {
+    margin: 0 16px;
+}
+
+#end > * {
+    margin-left: 10px;
+    padding: 0 2px;
+}
+
+/* All module buttons: consistent vertical alignment */
+.clock, .volume, .sysinfo, .focused, .tray {
+    padding: 0 4px;
+}
+
+/* Workspaces */
+.workspaces .item {
+    padding: 4px 7px;
+    margin: 5px 1px;
+    border-radius: 6px;
+    color: #585b70;
+    min-width: 20px;
+    font-size: 12px;
+}
+
+.workspaces .item.focused {
+    color: #cba6f7;
+    background-color: rgba(203, 166, 247, 0.12);
+}
+
+.workspaces .item.visible {
+    color: #7f849c;
+}
+
+.workspaces .item:hover {
+    color: #cdd6f4;
+    background-color: rgba(205, 214, 244, 0.06);
+}
+
+/* Focused window */
+.focused {
+    color: #6c7086;
+    font-size: 12px;
+    font-style: italic;
+}
+
+/* Center clock */
+.clock {
+    font-size: 14px;
+}
+
+/* Sysinfo items alignment */
+.sysinfo {
+    font-size: 12px;
+}
+
+.sysinfo .item {
+    padding: 0;
+    margin: 0;
+}
+
+/* Volume */
+.volume {
+    font-size: 12px;
+}
+
+/* Tray */
+.tray {
+    padding: 0 4px;
+}
+
+/* Clock popup */
+.popup-clock {
+    padding: 20px;
+    min-width: 300px;
+}
+
+.popup-clock .calendar-clock {
+    font-size: 56px;
+    font-weight: 300;
+    color: #cba6f7;
+    margin-bottom: 16px;
+}
+
+.popup-clock .calendar {
+    font-size: 13px;
+    color: #bac2de;
+    padding: 8px;
+}
+
+.popup-clock .calendar .header {
+    color: #cba6f7;
+    font-weight: bold;
+    font-size: 14px;
+    padding: 8px 0;
+}
+
+.popup-clock .calendar .today {
+    background-color: rgba(203, 166, 247, 0.2);
+    border-radius: 50%;
+    color: #cba6f7;
+    font-weight: bold;
+}
+
+.popup-clock .calendar .button {
+    color: #585b70;
+    border-radius: 6px;
+    padding: 4px 8px;
+}
+
+.popup-clock .calendar .button:hover {
+    color: #cdd6f4;
+    background-color: #313244;
+}
+
+/* Volume popup */
+.popup-volume {
+    padding: 16px;
+    min-width: 250px;
+}
+
+scale trough {
+    background-color: #313244;
+    border-radius: 4px;
+    min-height: 4px;
+    margin: 8px 0;
+}
+
+scale highlight {
+    background-color: #cba6f7;
+    border-radius: 4px;
+    min-height: 4px;
+}
+
+scale slider {
+    background-color: #cdd6f4;
+    border-radius: 50%;
+    min-height: 16px;
+    min-width: 16px;
+    margin: 0;
+    padding: 0;
+}
+
+/* Tooltips */
+tooltip, tooltip.background {
+    background-color: #1e1e2e;
+    border: 1px solid #313244;
+    border-radius: 10px;
+    padding: 2px;
+}
+
+tooltip label {
+    color: #cdd6f4;
+    padding: 6px 10px;
+    font-size: 12px;
+}

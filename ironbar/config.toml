@@ -1,0 +1,65 @@
+position = "top"
+anchor_to_edges = true
+height = 38
+
+[margin]
+top = 6
+left = 10
+right = 10
+
+[[start]]
+type = "workspaces"
+all_monitors = true
+
+[start.name_map]
+1 = "󰲠"
+2 = "󰲢"
+3 = "󰲤"
+4 = "󰲦"
+5 = "󰲨"
+
+[[start]]
+type = "focused"
+show_icon = false
+show_title = true
+
+[start.truncate]
+mode = "end"
+max_length = 40
+
+[[center]]
+type = "clock"
+format = "<span color='#cba6f7' font_weight='bold'>󰥔  %H:%M</span>"
+
+[[end]]
+type = "tray"
+
+[[end]]
+type = "volume"
+format = "<span color='#a6e3a1'>{icon}  {percentage}%</span>"
+max_volume = 100
+
+[[end]]
+type = "sys_info"
+format = ["<span color='#94e2d5'>󰻠 {cpu_percent}%</span>"]
+
+[end.interval]
+cpu = 3
+
+[[end]]
+type = "sys_info"
+format = ["<span color='#f5c2e7'>󰍛 {memory_used#G:.1} / {memory_total#G:.1} GB ({memory_percent}%)</span>"]
+
+[end.interval]
+memory = 5
+
+[[end]]
+type = "sys_info"
+format = ["<span color='#fab387'>󰋊 {disk_used@/#G:.0} / {disk_total@/#G:.0} GB</span>"]
+
+[end.interval]
+disk = 60
+
+[[end]]
+type = "clock"
+format = "<span color='#7f849c'>󰃶  %d.%m.%Y</span>"
